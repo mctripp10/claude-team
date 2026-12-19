@@ -6,84 +6,95 @@
 <title>Learning Log</title>
 <meta name="claude:search" content="A personal learning log for a developer, styled like a bouldering wall. Concepts captured while coding are reviewed with spaced repetition on two tracks: explaining the idea and writing the code by hand, with Claude asking questions, setting small coding drills and grading answers. It also lists hand-code problems from real projects and maps weak areas, like a flashcard app or study tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fbfaf7,#131519);--ink:light-dark(#17191d,#ecebe6);--mute:light-dark(#5d6169,#a2a6ad);
---card:light-dark(#ffffff,#1b1e23);--line:light-dark(#e3e0d8,#2b2f36);
---band:#1f3a93;--band2:#16296b;--ex:light-dark(#2f55d4,#7d9bff);--cd:light-dark(#d4126f,#ff5fa8);--chalk:#f4f2ec}
+--bg:light-dark(#fbf6ef,#16120e);--pane:light-dark(#ffffff,#1e1813);--bar:light-dark(#f3e9dc,#120e0b);--line:light-dark(#e8dccb,#352a20);
+--ink:light-dark(#2a1d14,#f2e6d8);--mute:light-dark(#7a6656,#a8927f);
+--fire:light-dark(#d9560b,#ff7a1a);--ex:light-dark(#a86400,#f6b94c);--cd:light-dark(#c9310f,#ff5a36);--gap:light-dark(#b8250b,#ff8a5c);--hi:light-dark(#8a4b00,#ffd28a);
+--mono:"JetBrains Mono",ui-monospace,monospace;--sans:Inter,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
-h1{font-size:clamp(34px,6vw,50px);font-weight:800}
-h2{font-size:24px;font-weight:800;margin-bottom:12px}
-h3{font-size:18px;font-weight:600}
-pre,.scroll{overflow-x:auto}code,pre,textarea.code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;padding-bottom:44px}
+h1,h2,h3,nav,button,.tag,.conf,.sum,label,.mute.k,#status,.big{font-family:var(--mono)}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.01em}
+h1{font-size:clamp(24px,4vw,32px);font-weight:700;color:var(--fire)}
+h1 span{color:var(--mute);font-weight:400}
+h1::after{content:"▍";color:var(--fire);margin-left:2px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+h2{font-size:15px;font-weight:600}
+h3{font-size:16px;font-weight:600}
+pre,.scroll{overflow-x:auto}code,pre,textarea.code{font-family:var(--mono);font-size:14px}
 code{overflow-wrap:anywhere}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
-header{background:var(--band);color:var(--chalk);padding:28px 0 0;background-image:radial-gradient(circle at 85% 10%,#2d4fb8 0,transparent 55%)}
-.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
-.sum{color:#cfd7f5;font-size:15px}
-.sum b{color:#fff;font-weight:600}
-.wall{display:flex;flex-wrap:wrap;gap:14px 18px;padding:26px 0 30px;min-height:120px;align-items:center}
-.hold{width:var(--s);height:calc(var(--s)*.8);border-radius:var(--r);background:var(--c);box-shadow:inset -5px -6px 0 rgba(0,0,0,.22),0 2px 0 rgba(0,0,0,.25);transform:rotate(var(--t));transition:opacity .3s}
-.hold.done{opacity:.28;background:var(--chalk)}
-.wall .empty{color:#cfd7f5}
-nav{background:var(--band2)}
+header{background:var(--bar);border-bottom:1px solid var(--line);padding-top:22px;background-image:linear-gradient(180deg,light-dark(#ffe9d2,#2a170c),transparent 70%)}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.sum{color:var(--mute);font-size:13px}.sum b{color:var(--hi);font-weight:600}
+.wall{display:flex;flex-wrap:wrap;gap:6px;padding:14px 0 16px;min-height:52px;align-items:center}
+.hold{width:22px;height:22px;border-radius:5px;border:1.5px solid var(--c);display:grid;place-items:center}
+.hold::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.hold.done{--c:var(--line)}
+.wall .empty{color:var(--mute);font:13px var(--mono)}
 nav .wrap{display:flex;gap:4px}
-nav a{color:#cfd7f5;text-decoration:none;padding:12px 16px;font-weight:600;border-bottom:3px solid transparent;min-height:44px}
-nav a[aria-current=page]{color:#fff;border-color:var(--cd)}
-main.wrap{padding-top:28px;padding-bottom:64px}
-.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px}
+nav a{color:var(--mute);text-decoration:none;padding:9px 14px;font-size:14px;border-bottom:2px solid transparent;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--fire);background:var(--pane)}
+main.wrap{padding-top:28px;padding-bottom:48px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.card+.card{margin-top:16px}
-.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);margin:0 6px 6px 0}
+.card{background:var(--pane);border:1px solid var(--line);border-radius:8px;padding:0 20px 20px;overflow:hidden}
+.card+.card{margin-top:20px}
+.card>h2:first-child,.card>.row:first-child{margin:0 -20px 16px;padding:10px 20px;background:var(--bar);border-bottom:1px solid var(--line)}
+.card>h2:first-child::before{content:"# ";color:var(--fire)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:4px;border:1px solid var(--line);color:var(--mute);margin:0 6px 6px 0}
 .tag.ex{color:var(--ex);border-color:currentColor}.tag.cd{color:var(--cd);border-color:currentColor}
 .mute{color:var(--mute);font-size:14px}
-button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button.pri{background:var(--band);border-color:var(--band);color:#fff}
-button.sm{min-height:36px;padding:0 12px;font-size:14px}
+kbd{font:12px var(--mono);opacity:.7}
+button{font:500 14px var(--mono);min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--bar);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--fire)}
+button.pri{background:var(--fire);border-color:var(--fire);color:#1a0d04;font-weight:600}
+button.sm{min-height:36px;padding:0 12px;font-size:13px}
 button:disabled{opacity:.5;cursor:default}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--cd);outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--fire);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-textarea,input,select{font:16px Inter,sans-serif;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea,input,select{font:16px var(--sans);width:100%;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 textarea{min-height:140px;resize:vertical}
-textarea.code{min-height:220px;tab-size:2}
-label{display:block;font-weight:500;font-size:14px;margin:10px 0 4px}
-.q{font-size:18px;margin:10px 0 14px;white-space:pre-wrap}
-pre{background:light-dark(#f3f1ec,#111317);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
-.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+textarea.code{font-family:var(--mono);min-height:220px;tab-size:2}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
+.q{font-size:18px;margin:12px 0 16px;white-space:pre-wrap}
+pre{background:var(--bar);border:1px solid var(--line);border-radius:6px;padding:12px;margin:10px 0}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 .grades button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.fb{border-left:4px solid var(--ex);padding:4px 0 4px 14px;margin:14px 0;white-space:pre-wrap}
-.gap{color:var(--cd);font-weight:500}
+.fb{border-left:3px solid var(--fire);padding:2px 0 2px 14px;margin:14px 0;white-space:pre-wrap}
+.gap{color:var(--gap);font-weight:500}
 .queue{list-style:none;margin:0;padding:0}
-.queue li{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
-.dot{width:12px;height:12px;border-radius:40% 60% 55% 45%;flex:none}
-.area{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%}
-.bars{display:grid;gap:5px}
+.queue li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:3px;flex:none}
+.area{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px}
+.bars{display:grid;gap:6px}
 .item{border-bottom:1px solid var(--line)}
-.item>button{all:unset;display:flex;width:100%;gap:12px;align-items:center;padding:12px 0;cursor:pointer;min-height:44px;box-sizing:border-box}
-.item>button:focus-visible{outline:3px solid var(--cd)}
+.item>button{all:unset;display:flex;width:100%;gap:12px;align-items:center;padding:12px 0;cursor:pointer;min-height:44px;box-sizing:border-box;font:inherit}
+.item>button:focus-visible{outline:2px solid var(--fire)}
 .item .body{padding:0 0 16px}
-.conf{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute);margin-left:auto;white-space:nowrap}
-.big{font-family:Archivo,sans-serif;font-size:44px;font-weight:800;line-height:1}
+.conf{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);margin-left:auto;white-space:nowrap}
+.big{font-size:36px;font-weight:700;line-height:1;color:var(--hi)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
 .note{white-space:pre-wrap}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#status{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--fire);color:#1a0d04;font-size:12px;font-weight:600;padding:6px clamp(16px,4vw,32px);display:flex;gap:18px;white-space:nowrap;overflow:hidden}
+#status .keys{margin-left:auto;font-weight:500}
+@media(max-width:600px){#status .keys{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
     <div class="top">
-      <h1>Learning Log</h1>
+      <h1><span>~/</span>learning-log</h1>
       <div class="sum" id="sum">Loading your learning log…</div>
     </div>
-    <div class="wall" id="wall" aria-label="Today's reviews as holds on a wall"></div>
+    <div class="wall" id="wall" aria-label="Today's review queue"></div>
   </div>
   <nav><div class="wrap"><a href="#today" id="nav-today">Today</a><a href="#logbook" id="nav-logbook">Overview</a></div></nav>
 </header>
@@ -91,6 +102,7 @@ pre{background:light-dark(#f3f1ec,#111317);border:1px solid var(--line);border-r
   <section id="v-today"></section>
   <section id="v-logbook" hidden></section>
 </main>
+<div id="status"><span id="st-mode">TODAY</span><span id="st-info"></span><span class="keys">s start · ctrl+enter check · 1-4 grade · n next · / search · esc end</span></div>
 
 <script>
 {
@@ -99,7 +111,6 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const GR=[['again','Again'],['shaky','Shaky'],['good','Good'],['easy','Easy']];
-const SHAPES=['42% 58% 61% 39% / 50% 45% 55% 50%','60% 40% 35% 65% / 55% 60% 40% 45%','50%','35% 65% 50% 50% / 60% 40% 60% 40%'];
 
 let db=null,sample=null,items=[],loaded=false,err='';
 let S={view:'today',sess:null,open:null,q:''};
@@ -220,15 +231,16 @@ async function commit(){
 /* ---------- render ---------- */
 function renderHead(){
   const q=queue(),cs=concepts();
+  $('st-mode').textContent=S.sess?(S.sess.done?'DONE':'REVIEW '+(S.sess.i+1)+'/'+S.sess.cards.length):S.view==='today'?'TODAY':'OVERVIEW';
+  $('st-info').textContent=loaded?q.length+' due · '+problems().length+' hand-code':'';
   const avg=k=>{const v=cs.map(i=>i[k]?.conf).filter(Boolean);return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):'–'};
   $('sum').innerHTML=loaded?`<b>${q.length}</b> due · <b>${problems().length}</b> to hand-code · explain <b>${avg('explain')}</b> / code <b>${avg('code')}</b> of 5`:esc(err||'Loading your learning log…');
   const total=q.length+doneToday;
   $('wall').innerHTML=total?Array.from({length:total},(_,k)=>{
     const done=k<doneToday,c=q[k-doneToday];
-    const col=done?'':(c.track==='code'?'var(--cd)':'#8fa8ff');
-    const s=30+((k*37)%28);
-    return `<span class="hold${done?' done':''}" style="--s:${s}px;--r:${SHAPES[k%4]};--t:${(k*53)%40-20}deg;--c:${col}"></span>`}).join('')
-    :`<span class="empty">${loaded?'Wall is clear. Nothing due today.':''}</span>`;
+    const col=done?'':(c.track==='code'?'var(--cd)':'var(--ex)');
+    return `<span class="hold${done?' done':''}" style="--c:${col}" title="${done?'done':esc(c.track)}"></span>`}).join('')
+    :`<span class="empty">${loaded?'queue empty: nothing due today':''}</span>`;
 }
 function cardHTML(){
   const s=S.sess;
@@ -244,7 +256,7 @@ function cardHTML(){
   if(!c.result){
     h+=`<label for="ans">${code?'Your code: type it by hand, no autocomplete':'Your explanation'}</label>
     <textarea id="ans" class="${code?'code':''}" spellcheck="${!code}" placeholder="${code?'':'Explain it like you would to a teammate…'}">${esc(c.answer||'')}</textarea>
-    <div class="row" style="margin-top:12px"><button class="pri" id="b-sub" ${c.busy?'disabled':''}>${c.busy?'Grading…':sample?'Check my answer':'Reveal notes'}</button><button id="b-skip">Skip</button></div>`;
+    <div class="row" style="margin-top:12px"><button class="pri" id="b-sub" ${c.busy?'disabled':''}>${c.busy?'Grading…':sample?'Check my answer':'Reveal notes'} <kbd>[ctrl+⏎]</kbd></button><button id="b-skip">Skip</button></div>`;
   }else{
     const r=c.result;
     if(code&&c.answer)h+=`<label>Your answer</label><pre><code>${esc(c.answer)}</code></pre>`;
@@ -253,8 +265,8 @@ function cardHTML(){
     if(r.model)h+=`<label>${code?'One good solution':'A good answer'}</label>${code?`<pre><code>${esc(r.model)}</code></pre>`:`<p class="note">${esc(r.model)}</p>`}`;
     if(c.selfGrade&&it.notes)h+=`<label>Your notes</label><p class="note">${esc(it.notes)}</p>`;
     h+=`<p class="mute" style="margin:14px 0 0">${c.selfGrade?'How did you do?':'Claude\'s grade is selected. Change it if you disagree.'}</p>
-    <div class="grades">${GR.map(([k,l])=>`<button data-g="${k}" aria-pressed="${c.pick===k}">${l}</button>`).join('')}</div>
-    <div class="row" style="margin-top:14px"><button class="pri" id="b-next" ${c.pick?'':'disabled'}>Save and next</button></div>`;
+    <div class="grades">${GR.map(([k,l],n)=>`<button data-g="${k}" aria-pressed="${c.pick===k}"><kbd>${n+1}</kbd> ${l}</button>`).join('')}</div>
+    <div class="row" style="margin-top:14px"><button class="pri" id="b-next" ${c.pick?'':'disabled'}>Save and next <kbd>[n]</kbd></button></div>`;
   }
   return h+'</div>';
 }
@@ -268,7 +280,7 @@ function renderToday(){
   else left=`<div class="card"><h2>${q.length?q.length+' due today':'All caught up'}</h2>
   <p class="mute">Each concept has two tracks: <span style="color:var(--ex)">explain it</span> and <span style="color:var(--cd)">write the code</span>. Weakest first, up to 8 per session.</p>
   <ul class="queue">${q.slice(0,8).map(c=>{const it=byId(c.id);return `<li><span class="dot" style="background:${c.track==='code'?'var(--cd)':'var(--ex)'}"></span><span>${esc(it.concept)}</span><span class="conf">${c.track} ${c.conf}/5</span></li>`}).join('')}</ul>
-  ${q.length?'<div class="row" style="margin-top:16px"><button class="pri" id="b-start">Start session</button></div>':''}${sample===null?'<p class="mute" style="margin-top:12px">Claude grading is off in this view, so you\'ll grade yourself against your notes.</p>':''}</div>`;
+  ${q.length?'<div class="row" style="margin-top:16px"><button class="pri" id="b-start">Start session <kbd>[s]</kbd></button></div>':''}${sample===null?'<p class="mute" style="margin-top:12px">Claude grading is off in this view, so you\'ll grade yourself against your notes.</p>':''}</div>`;
   const right=`<div class="card"><h2>Hand-code these</h2><p class="mute">Small pieces of your real projects that Claude left for you to write yourself.</p>
   ${ps.length?ps.map(p=>`<div style="padding:12px 0;border-top:1px solid var(--line)"><h3>${esc(p.title)}</h3>
   <div style="margin:6px 0">${p.project?`<span class="tag">${esc(p.project)}</span>`:''}${p.lang?`<span class="tag cd">${esc(p.lang)}</span>`:''}</div>
@@ -358,6 +370,17 @@ document.addEventListener('submit',e=>{if(e.target.id!=='add')return;e.preventDe
   const tr={conf:2,interval:0,reps:0,due:today()};
   save(id,{kind:'concept',concept:c,area:$('f-a').value.trim().toLowerCase(),lang:$('f-l').value.trim(),notes:$('f-n').value.trim(),question:'',project:'',gaps:[],explain:tr,code:$('f-k').checked?tr:null,created:today(),updated:today(),source:'manual'});
   e.target.reset();});
+addEventListener('keydown',e=>{
+  const t=e.target,typing=/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
+  const c=S.sess&&!S.sess.done?S.sess.cards[S.sess.i]:null;
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&c&&!c.result&&!c.busy&&$('b-sub')){e.preventDefault();submit();return}
+  if(e.key==='Escape'){if(typing)t.blur();else if(S.sess){S.sess=null;render()}return}
+  if(typing||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='s'&&!S.sess&&S.view==='today'&&$('b-start')){e.preventDefault();startSession()}
+  else if(c&&c.result&&/^[1-4]$/.test(e.key)){c.pick=GR[+e.key-1][0];render()}
+  else if(c&&c.result&&(e.key==='n'||e.key==='Enter')&&c.pick){e.preventDefault();commit()}
+  else if(e.key==='/'){e.preventDefault();if(S.view!=='logbook')location.hash='logbook';setTimeout(()=>$('srch')?.focus(),50)}
+});
 function route(){S.view=location.hash==='#logbook'?'logbook':'today';render()}
 addEventListener('hashchange',route);
 
