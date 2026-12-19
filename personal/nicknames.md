@@ -7,7 +7,7 @@ Personal names for talking to me only. Code, files, agent names and commits stay
 |---|---|
 | lead (you) | Anchor |
 | scout | Beta |
-| builder | Flash |
+| builder | Dyno |
 | reviewer | Crux |
 | learning capture | Spotter (e.g. `Spotter: logged "<concept>"`) |
 
