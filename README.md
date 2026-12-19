@@ -7,6 +7,14 @@ A small Claude Code team for solo development, plus a learning loop.
 - `lead.md`: instructions for the main session (delegation rules, learning rules)
 - `personal/nicknames.md`: optional personal names for the agents, used only in replies
 - `learning-log/index.html`: source of the Learning Log app
+- `scripts/setup-project.sh` + `templates/`: set up a project repo for tracking (labels, issue template, ROADMAP.md)
+
+## Tracking work
+- `ROADMAP.md` in each project is your plan: goal, milestones in plain language, decisions. You own it.
+- GitHub issues and milestones are the work. The lead drafts issues from the roadmap (you approve), labels `in-progress`, ticks the Plan checklist, comments only at milestones, adds `needs-you` when it needs a decision, and closes issues through pull requests.
+- Ideas with no repo yet: issues labelled `idea` in this repo.
+- New project: run `~/.claude/team/scripts/setup-project.sh` inside it (after `./install.sh`).
+- Optional overview across repos: a GitHub Project board (`gh auth refresh -s project` once, then create it on github.com and add your repos' issues).
 
 ## Install (on your machine)
 ```bash
