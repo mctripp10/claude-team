@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Log</title>
+<meta name="claude:search" content="A personal learning log for a developer, styled like a bouldering wall. Concepts captured while coding are reviewed with spaced repetition on two tracks: explaining the idea and writing the code by hand, with Claude asking questions, setting small coding drills and grading answers. It also lists hand-code problems from real projects and maps weak areas, like a flashcard app or study tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#131519);--ink:light-dark(#17191d,#ecebe6);--mute:light-dark(#5d6169,#a2a6ad);
+--card:light-dark(#ffffff,#1b1e23);--line:light-dark(#e3e0d8,#2b2f36);
+--band:#1f3a93;--band2:#16296b;--ex:light-dark(#2f55d4,#7d9bff);--cd:light-dark(#d4126f,#ff5fa8);--chalk:#f4f2ec}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,50px);font-weight:800}
+h2{font-size:24px;font-weight:800;margin-bottom:12px}
+h3{font-size:18px;font-weight:600}
+pre,.scroll{overflow-x:auto}code,pre,textarea.code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+header{background:var(--band);color:var(--chalk);padding:28px 0 0;background-image:radial-gradient(circle at 85% 10%,#2d4fb8 0,transparent 55%)}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+.sum{color:#cfd7f5;font-size:15px}
+.sum b{color:#fff;font-weight:600}
+.wall{display:flex;flex-wrap:wrap;gap:14px 18px;padding:26px 0 30px;min-height:120px;align-items:center}
+.hold{width:var(--s);height:calc(var(--s)*.8);border-radius:var(--r);background:var(--c);box-shadow:inset -5px -6px 0 rgba(0,0,0,.22),0 2px 0 rgba(0,0,0,.25);transform:rotate(var(--t));transition:opacity .3s}
+.hold.done{opacity:.28;background:var(--chalk)}
+.wall .empty{color:#cfd7f5}
+nav{background:var(--band2)}
+nav .wrap{display:flex;gap:4px}
+nav a{color:#cfd7f5;text-decoration:none;padding:12px 16px;font-weight:600;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:#fff;border-color:var(--cd)}
+main.wrap{padding-top:28px;padding-bottom:64px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card+.card{margin-top:16px}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);margin:0 6px 6px 0}
+.tag.ex{color:var(--ex);border-color:currentColor}.tag.cd{color:var(--cd);border-color:currentColor}
+.mute{color:var(--mute);font-size:14px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--band);border-color:var(--band);color:#fff}
+button.sm{min-height:36px;padding:0 12px;font-size:14px}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--cd);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+textarea,input,select{font:16px Inter,sans-serif;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:140px;resize:vertical}
+textarea.code{min-height:220px;tab-size:2}
+label{display:block;font-weight:500;font-size:14px;margin:10px 0 4px}
+.q{font-size:18px;margin:10px 0 14px;white-space:pre-wrap}
+pre{background:light-dark(#f3f1ec,#111317);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.grades button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fb{border-left:4px solid var(--ex);padding:4px 0 4px 14px;margin:14px 0;white-space:pre-wrap}
+.gap{color:var(--cd);font-weight:500}
+.queue{list-style:none;margin:0;padding:0}
+.queue li{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.dot{width:12px;height:12px;border-radius:40% 60% 55% 45%;flex:none}
+.area{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%}
+.bars{display:grid;gap:5px}
+.item{border-bottom:1px solid var(--line)}
+.item>button{all:unset;display:flex;width:100%;gap:12px;align-items:center;padding:12px 0;cursor:pointer;min-height:44px;box-sizing:border-box}
+.item>button:focus-visible{outline:3px solid var(--cd)}
+.item .body{padding:0 0 16px}
+.conf{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute);margin-left:auto;white-space:nowrap}
+.big{font-family:Archivo,sans-serif;font-size:44px;font-weight:800;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.note{white-space:pre-wrap}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <h1>Learning Log</h1>
+      <div class="sum" id="sum">Loading your learning log…</div>
+    </div>
+    <div class="wall" id="wall" aria-label="Today's reviews as holds on a wall"></div>
+  </div>
+  <nav><div class="wrap"><a href="#today" id="nav-today">Today</a><a href="#logbook" id="nav-logbook">Overview</a></div></nav>
+</header>
+<main class="wrap">
+  <section id="v-today"></section>
+  <section id="v-logbook" hidden></section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const GR=[['again','Again'],['shaky','Shaky'],['good','Good'],['easy','Easy']];
+const SHAPES=['42% 58% 61% 39% / 50% 45% 55% 50%','60% 40% 35% 65% / 55% 60% 40% 45%','50%','35% 65% 50% 50% / 60% 40% 60% 40%'];
+
+let db=null,sample=null,items=[],loaded=false,err='';
+let S={view:'today',sess:null,open:null,q:''};
+let doneToday=0;
+
+/* ---------- scheduling ---------- */
+function due(t){return t&&t.due&&t.due<=today()}
+function sched(t,g){
+  t={conf:2,interval:0,reps:0,...(t||{})};
+  const i=Math.max(1,t.interval||1);
+  const ni={again:1,shaky:Math.max(1,Math.round(i*1.3)),good:Math.round(i*2.5)||2,easy:Math.round(i*3.5)||4}[g];
+  const dc={again:-1,shaky:0,good:1,easy:1}[g];
+  return {...t,interval:ni,due:addDays(ni),reps:(t.reps||0)+1,last:g,conf:Math.min(5,Math.max(1,(t.conf||2)+dc))};
+}
+const sent=it=>it.kind!=='problem'&&[it.explain,it.code].filter(Boolean).every(t=>t.conf>=5&&t.interval>=30);
+const concepts=()=>items.filter(i=>i.kind!=='problem');
+const problems=()=>items.filter(i=>i.kind==='problem'&&!i.done);
+function queue(){
+  const q=[];
+  for(const it of concepts()){if(sent(it))continue;
+    if(due(it.explain))q.push({id:it.id,track:'explain',conf:it.explain.conf});
+    if(due(it.code))q.push({id:it.id,track:'code',conf:it.code.conf});}
+  return q.sort((a,b)=>a.conf-b.conf);
+}
+const byId=id=>items.find(i=>i.id===id);
+
+/* ---------- db ---------- */
+async function save(id,data){
+  if(!db)return;
+  try{await db.doc('items/'+id).set(data)}catch(e){err='Could not save: '+(e.message||e);render()}
+}
+async function del(id){if(db)try{await db.doc('items/'+id).delete()}catch(e){err='Could not delete: '+(e.message||e);render()}}
+
+/* ---------- Claude ---------- */
+async function ask(prompt){
+  if(!sample)return null;
+  try{return await sample.json(prompt,{modelTier:'default'})}
+  catch(e){if(e.code==='not_granted'){sample=null}return null}
+}
+const LEVEL=c=>c<=1?'read a short snippet and predict its output or spot the bug':c<=2?'fill in the blanks in a short starter (2-4 missing lines)':c<=3?'write one small function (5-15 lines) from a clear spec':c<=4?'write 10-25 lines with no starter, including an edge case':'solve a small realistic task from scratch, the way it would appear in a real project';
+async function prep(card){
+  const it=byId(card.id);
+  if(card.track==='explain'){
+    const r=await ask(`You are quizzing a solo developer on a concept they ran into while building software.
+Concept: ${it.concept}
+Area: ${it.area||''}
+Their original question: ${it.question||''}
+Notes: ${it.notes||''}
+Known gaps: ${(it.gaps||[]).join('; ')}
+Write ONE open question that makes them explain or apply the idea in their own words (not a definition recall, not multiple choice). Aim at the known gaps if any. Vary the wording from the original question.
+Reply as JSON: {"question": string}`);
+    card.prompt=r?.question||it.question||`Explain ${it.concept} in your own words, and when you'd use it.`;
+  }else{
+    const c=it.code?.conf||2;
+    const r=await ask(`Create a short hands-on coding drill for a developer who understands concepts better than they can write the code, especially in unfamiliar languages.
+Concept: ${it.concept}
+Language: ${it.lang||'pick the most natural language for this concept'}
+Project context: ${it.project||''}
+Notes: ${it.notes||''}
+Known gaps: ${(it.gaps||[]).join('; ')}
+Their hands-on level is ${c}/5, so the drill should: ${LEVEL(c)}.
+It must be doable in under 10 minutes by typing code without running it. Prefer realistic code over puzzles.
+Reply as JSON: {"prompt": string, "starter": string (code, may be empty), "lang": string}`);
+    card.prompt=r?.prompt||`Write a small piece of ${it.lang||'code'} that uses ${it.concept}.`;
+    card.starter=r?.starter||'';card.lang=r?.lang||it.lang||'';
+  }
+  card.ready=true;
+}
+async function grade(card){
+  const it=byId(card.id);
+  const code=card.track==='code';
+  const r=await ask(`Grade a solo developer's answer during a spaced-repetition review. Be honest and specific, kind but not generous.
+Concept: ${it.concept}
+Reference notes: ${it.notes||''}
+${code?'Coding drill ('+(card.lang||it.lang||'')+')':'Question'}: ${card.prompt}
+${code&&card.starter?'Starter code:\n'+card.starter:''}
+Their answer:
+${card.answer||'(blank)'}
+Grades: "again" = wrong or blank; "shaky" = partly right or significant gaps; "good" = correct; "easy" = correct, complete and fluent.
+${code?'Judge whether the code would work and is idiomatic; ignore trivial typos.':''}
+Reply as JSON: {"grade": "again"|"shaky"|"good"|"easy", "feedback": string (2-4 sentences: what was right, what was missing), "model": string (${code?'a correct, idiomatic solution as code':'a concise ideal answer'}), "gap": string (the one specific misconception or missing piece, or "" if none)}`);
+  if(r&&r.grade){card.result=r;card.pick=r.grade}else{card.result={feedback:'',model:'',gap:''};card.selfGrade=true}
+}
+
+/* ---------- session ---------- */
+function startSession(){
+  const q=queue().slice(0,8);
+  if(!q.length)return;
+  S.sess={cards:q.map(c=>({...c})),i:0};
+  render();nextPrep();
+}
+async function nextPrep(){
+  const c=S.sess?.cards[S.sess.i];if(!c||c.ready)return;
+  await prep(c);
+  if(c.track==='code'&&c.answer==null)c.answer=c.starter;
+  render();
+}
+async function submit(){
+  const c=S.sess.cards[S.sess.i];
+  c.answer=$('ans').value;c.busy=true;render();
+  if(sample)await grade(c);else{c.result={feedback:'',model:'',gap:''};c.selfGrade=true}
+  c.busy=false;render();
+}
+async function commit(){
+  const c=S.sess.cards[S.sess.i],it=byId(c.id);
+  if(!c.pick||!it)return;
+  const upd={...it,updated:today()};
+  upd[c.track]=sched(it[c.track],c.pick);
+  const g=c.result?.gap;
+  if(g&&c.pick!=='easy'&&c.pick!=='good')upd.gaps=[...(it.gaps||[]),`[${c.track}] ${g}`].slice(-6);
+  await save(c.id,upd);
+  doneToday++;
+  S.sess.i++;
+  if(S.sess.i>=S.sess.cards.length){S.sess.done=true}
+  render();nextPrep();
+}
+
+/* ---------- render ---------- */
+function renderHead(){
+  const q=queue(),cs=concepts();
+  const avg=k=>{const v=cs.map(i=>i[k]?.conf).filter(Boolean);return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):'–'};
+  $('sum').innerHTML=loaded?`<b>${q.length}</b> due · <b>${problems().length}</b> to hand-code · explain <b>${avg('explain')}</b> / code <b>${avg('code')}</b> of 5`:esc(err||'Loading your learning log…');
+  const total=q.length+doneToday;
+  $('wall').innerHTML=total?Array.from({length:total},(_,k)=>{
+    const done=k<doneToday,c=q[k-doneToday];
+    const col=done?'':(c.track==='code'?'var(--cd)':'#8fa8ff');
+    const s=30+((k*37)%28);
+    return `<span class="hold${done?' done':''}" style="--s:${s}px;--r:${SHAPES[k%4]};--t:${(k*53)%40-20}deg;--c:${col}"></span>`}).join('')
+    :`<span class="empty">${loaded?'Wall is clear. Nothing due today.':''}</span>`;
+}
+function cardHTML(){
+  const s=S.sess;
+  if(s.done)return `<div class="card"><h2>Session sent</h2><p>You reviewed ${s.cards.length} item${s.cards.length>1?'s':''}. ${queue().length?queue().length+' more still due.':'Nothing else is due today.'}</p><div class="row"><button class="pri" id="b-end">Back to today</button>${queue().length?'<button id="b-more">Keep going</button>':''}</div></div>`;
+  const c=s.cards[s.i],it=byId(c.id);
+  if(!it)return '';
+  const code=c.track==='code';
+  let h=`<div class="card"><div class="row" style="justify-content:space-between"><span class="mute">${s.i+1} of ${s.cards.length}</span><button class="sm" id="b-quit">End session</button></div>
+  <h2 style="margin-top:8px">${esc(it.concept)}</h2>
+  <span class="tag ${code?'cd':'ex'}">${code?'Write the code':'Explain it'}</span>${it.area?`<span class="tag">${esc(it.area)}</span>`:''}${code&&(c.lang||it.lang)?`<span class="tag">${esc(c.lang||it.lang)}</span>`:''}`;
+  if(!c.ready)return h+`<p class="mute">${sample?'Claude is setting the problem…':'Loading…'}</p></div>`;
+  h+=`<p class="q">${esc(c.prompt)}</p>`;
+  if(!c.result){
+    h+=`<label for="ans">${code?'Your code: type it by hand, no autocomplete':'Your explanation'}</label>
+    <textarea id="ans" class="${code?'code':''}" spellcheck="${!code}" placeholder="${code?'':'Explain it like you would to a teammate…'}">${esc(c.answer||'')}</textarea>
+    <div class="row" style="margin-top:12px"><button class="pri" id="b-sub" ${c.busy?'disabled':''}>${c.busy?'Grading…':sample?'Check my answer':'Reveal notes'}</button><button id="b-skip">Skip</button></div>`;
+  }else{
+    const r=c.result;
+    if(code&&c.answer)h+=`<label>Your answer</label><pre><code>${esc(c.answer)}</code></pre>`;
+    if(r.feedback)h+=`<div class="fb">${esc(r.feedback)}</div>`;
+    if(r.gap)h+=`<p class="gap">Gap: ${esc(r.gap)}</p>`;
+    if(r.model)h+=`<label>${code?'One good solution':'A good answer'}</label>${code?`<pre><code>${esc(r.model)}</code></pre>`:`<p class="note">${esc(r.model)}</p>`}`;
+    if(c.selfGrade&&it.notes)h+=`<label>Your notes</label><p class="note">${esc(it.notes)}</p>`;
+    h+=`<p class="mute" style="margin:14px 0 0">${c.selfGrade?'How did you do?':'Claude\'s grade is selected. Change it if you disagree.'}</p>
+    <div class="grades">${GR.map(([k,l])=>`<button data-g="${k}" aria-pressed="${c.pick===k}">${l}</button>`).join('')}</div>
+    <div class="row" style="margin-top:14px"><button class="pri" id="b-next" ${c.pick?'':'disabled'}>Save and next</button></div>`;
+  }
+  return h+'</div>';
+}
+function renderToday(){
+  const el=$('v-today');
+  if(!loaded){el.innerHTML=`<p class="mute">${esc(err||'Loading…')}</p>`;return}
+  const q=queue(),ps=problems();
+  let left;
+  if(S.sess)left=cardHTML();
+  else if(!concepts().length)left=`<div class="card"><h2>Nothing logged yet</h2><p>Concepts you ask about while coding with Claude land here automatically. You can also add one by hand on the Overview tab.</p></div>`;
+  else left=`<div class="card"><h2>${q.length?q.length+' due today':'All caught up'}</h2>
+  <p class="mute">Each concept has two tracks: <span style="color:var(--ex)">explain it</span> and <span style="color:var(--cd)">write the code</span>. Weakest first, up to 8 per session.</p>
+  <ul class="queue">${q.slice(0,8).map(c=>{const it=byId(c.id);return `<li><span class="dot" style="background:${c.track==='code'?'var(--cd)':'var(--ex)'}"></span><span>${esc(it.concept)}</span><span class="conf">${c.track} ${c.conf}/5</span></li>`}).join('')}</ul>
+  ${q.length?'<div class="row" style="margin-top:16px"><button class="pri" id="b-start">Start session</button></div>':''}${sample===null?'<p class="mute" style="margin-top:12px">Claude grading is off in this view, so you\'ll grade yourself against your notes.</p>':''}</div>`;
+  const right=`<div class="card"><h2>Hand-code these</h2><p class="mute">Small pieces of your real projects that Claude left for you to write yourself.</p>
+  ${ps.length?ps.map(p=>`<div style="padding:12px 0;border-top:1px solid var(--line)"><h3>${esc(p.title)}</h3>
+  <div style="margin:6px 0">${p.project?`<span class="tag">${esc(p.project)}</span>`:''}${p.lang?`<span class="tag cd">${esc(p.lang)}</span>`:''}</div>
+  ${p.file?`<p class="mute" style="margin:0"><code>${esc(p.file)}</code></p>`:''}<p class="note" style="margin:6px 0 10px">${esc(p.prompt)}</p>
+  <div class="row"><button class="sm pri" data-pd="${esc(p.id)}">I wrote it</button><button class="sm" data-px="${esc(p.id)}">Drop it</button></div></div>`).join(''):'<p class="mute">None open. When Claude builds a feature, it sets aside one small piece for you.</p>'}</div>`;
+  el.innerHTML=`<div class="grid"><div>${left}</div><div>${right}</div></div>`;
+  const ta=$('ans');if(ta){ta.addEventListener('input',()=>{S.sess.cards[S.sess.i].answer=ta.value});
+    if(ta.classList.contains('code'))ta.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();ta.setRangeText('  ',ta.selectionStart,ta.selectionEnd,'end');S.sess.cards[S.sess.i].answer=ta.value}})}
+}
+function renderLog(){
+  const el=$('v-logbook');
+  if(!loaded){el.innerHTML='';return}
+  const cs=concepts();
+  const areas={};
+  for(const it of cs){const a=it.area||'other';(areas[a]=areas[a]||[]).push(it)}
+  const av=(l,k)=>{const v=l.map(i=>i[k]?.conf).filter(Boolean);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+  const rows=Object.entries(areas).map(([a,l])=>({a,n:l.length,e:av(l,'explain'),c:av(l,'code')})).sort((x,y)=>((x.e??5)+(x.c??5))-((y.e??5)+(y.c??5)));
+  const gaps=cs.flatMap(i=>(i.gaps||[]).map(g=>({g,c:i.concept,u:i.updated||''}))).sort((a,b)=>b.u.localeCompare(a.u)).slice(0,8);
+  const widest=rows.filter(r=>r.e!=null&&r.c!=null).sort((x,y)=>(y.e-y.c)-(x.e-x.c))[0];
+  const sentN=cs.filter(sent).length;
+  const ql=S.q.toLowerCase();
+  const list=cs.filter(i=>!ql||[i.concept,i.area,i.lang,i.project,i.notes].join(' ').toLowerCase().includes(ql)).sort((a,b)=>(b.created||'').localeCompare(a.created||''));
+  const bar=(v,col)=>`<div class="bar"><i style="width:${v==null?0:v/5*100}%;background:${col}"></i></div>`;
+  el.innerHTML=`<div class="grid"><div>
+  <div class="card"><h2>Where you're strong and weak</h2>
+  <div class="stats"><div><div class="big">${cs.length}</div><span class="mute">concepts</span></div><div><div class="big">${sentN}</div><span class="mute">sent (learned)</span></div><div><div class="big">${problems().length}</div><span class="mute">open problems</span></div></div>
+  ${widest&&widest.e-widest.c>=1?`<p>Biggest gap between knowing and doing: <b>${esc(widest.a)}</b>. You explain it at ${widest.e.toFixed(1)} but code it at ${widest.c.toFixed(1)}.</p>`:''}
+  <div class="row mute" style="gap:16px"><span><span class="dot" style="display:inline-block;background:var(--ex)"></span> explain</span><span><span class="dot" style="display:inline-block;background:var(--cd)"></span> code</span></div>
+  ${rows.length?rows.map(r=>`<div class="area"><div><b>${esc(r.a)}</b><div class="mute">${r.n} item${r.n>1?'s':''}</div></div><div class="bars">${bar(r.e,'var(--ex)')}${bar(r.c,'var(--cd)')}</div></div>`).join(''):'<p class="mute">Areas appear as you log concepts.</p>'}
+  </div>
+  <div class="card"><h2>All concepts</h2><input id="srch" type="search" placeholder="Search concepts, areas, languages…" value="${esc(S.q)}" aria-label="Search">
+  <div id="list">${list.map(itemHTML).join('')||'<p class="mute">No matches.</p>'}</div></div>
+  </div><div>
+  <div class="card"><h2>Recurring gaps</h2>${gaps.length?gaps.map(g=>`<p style="margin:0 0 10px"><span class="gap">${esc(g.g)}</span><br><span class="mute">${esc(g.c)}</span></p>`).join(''):'<p class="mute">Gaps found during reviews show up here.</p>'}</div>
+  <div class="card"><h2>Add a concept</h2>
+  <form id="add"><label for="f-c">Concept</label><input id="f-c" required placeholder="e.g. Rust borrow checker">
+  <label for="f-a">Area</label><input id="f-a" placeholder="e.g. memory, databases, frontend">
+  <label for="f-l">Language</label><input id="f-l" placeholder="e.g. Rust">
+  <label for="f-n">What you know so far</label><textarea id="f-n" style="min-height:90px"></textarea>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input id="f-k" type="checkbox" checked style="width:auto"> Has a hands-on coding side</label>
+  <div class="row" style="margin-top:12px"><button class="pri" type="submit">Add to learning log</button></div></form></div>
+  </div></div>`;
+}
+function itemHTML(it){
+  const open=S.open===it.id;
+  const t=(k,l)=>it[k]?`<div><b style="color:var(--${k==='code'?'cd':'ex'})">${l}</b> ${it[k].conf}/5 · next ${esc(it[k].due||'–')} · ${it[k].reps||0} reviews</div>`:'';
+  return `<div class="item"><button data-o="${esc(it.id)}" aria-expanded="${open}"><span class="dot" style="background:${sent(it)?'var(--line)':'var(--ex)'}"></span><span><b>${esc(it.concept)}</b>${sent(it)?' <span class="mute">sent</span>':''}</span><span class="conf">${it.explain?'E'+it.explain.conf:''} ${it.code?'C'+it.code.conf:''}</span></button>
+  ${open?`<div class="body">${[it.area,it.lang,it.project].filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}
+  ${it.question?`<p><span class="mute">You asked:</span> ${esc(it.question)}</p>`:''}
+  <label for="n-${esc(it.id)}">Notes</label><textarea id="n-${esc(it.id)}" style="min-height:100px">${esc(it.notes||'')}</textarea>
+  ${(it.gaps||[]).length?`<p class="gap" style="margin:10px 0 0">${it.gaps.map(esc).join('<br>')}</p>`:''}
+  <div class="mute" style="margin:10px 0">${t('explain','Explain')}${t('code','Code')}</div>
+  <div class="row"><button class="sm" data-sv="${esc(it.id)}">Save notes</button><button class="sm" data-rv="${esc(it.id)}">Review now</button><button class="sm" data-dl="${esc(it.id)}">${S.confirm===it.id?'Tap again to delete':'Delete'}</button></div></div>`:''}</div>`;
+}
+function render(){
+  const v=S.view;
+  $('v-today').hidden=v!=='today';$('v-logbook').hidden=v!=='logbook';
+  $('nav-today').setAttribute('aria-current',v==='today'?'page':'false');
+  $('nav-logbook').setAttribute('aria-current',v==='logbook'?'page':'false');
+  renderHead();
+  if(v==='today')renderToday();else renderLog();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const id=b.id,d=b.dataset;
+  if(id==='b-start'||id==='b-more')startSession();
+  else if(id==='b-end'||id==='b-quit'){S.sess=null;render()}
+  else if(id==='b-sub')submit();
+  else if(id==='b-skip'){S.sess.i++;if(S.sess.i>=S.sess.cards.length)S.sess.done=true;render();nextPrep()}
+  else if(id==='b-next')commit();
+  else if(d.g){S.sess.cards[S.sess.i].pick=d.g;render()}
+  else if(d.o){S.open=S.open===d.o?null:d.o;S.confirm=null;renderLog()}
+  else if(d.sv){const it=byId(d.sv);save(it.id,{...it,notes:$('n-'+it.id).value,updated:today()})}
+  else if(d.rv){const it=byId(d.rv);const cards=[];if(it.explain)cards.push({id:it.id,track:'explain'});if(it.code)cards.push({id:it.id,track:'code'});S.sess={cards,i:0};location.hash='today';S.view='today';render();nextPrep()}
+  else if(d.dl){if(S.confirm===d.dl){S.confirm=null;S.open=null;del(d.dl)}else{S.confirm=d.dl;renderLog()}}
+  else if(d.pd||d.px){const p=byId(d.pd||d.px);
+    if(d.pd&&p.concept){const c=items.find(i=>i.kind!=='problem'&&i.concept.toLowerCase()===String(p.concept).toLowerCase());if(c&&c.code)save(c.id,{...c,code:sched(c.code,'good'),updated:today()})}
+    save(p.id,{...p,done:true,result:d.pd?'written':'dropped',updated:today()})}
+});
+document.addEventListener('input',e=>{if(e.target.id==='srch'){S.q=e.target.value;const ql=S.q.toLowerCase();
+  $('list').innerHTML=concepts().filter(i=>!ql||[i.concept,i.area,i.lang,i.project,i.notes].join(' ').toLowerCase().includes(ql)).map(itemHTML).join('')||'<p class="mute">No matches.</p>'}});
+document.addEventListener('submit',e=>{if(e.target.id!=='add')return;e.preventDefault();
+  const c=$('f-c').value.trim();if(!c)return;
+  const id=c.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'-'+Math.random().toString(36).slice(2,6);
+  const tr={conf:2,interval:0,reps:0,due:today()};
+  save(id,{kind:'concept',concept:c,area:$('f-a').value.trim().toLowerCase(),lang:$('f-l').value.trim(),notes:$('f-n').value.trim(),question:'',project:'',gaps:[],explain:tr,code:$('f-k').checked?tr:null,created:today(),updated:today(),source:'manual'});
+  e.target.reset();});
+function route(){S.view=location.hash==='#logbook'?'logbook':'today';render()}
+addEventListener('hashchange',route);
+
+/* ---------- boot ---------- */
+function start(data){
+  if(data&&data.S)S={...S,...data.S};
+  if(data&&data.done)doneToday=data.done;
+  route();
+  const to=setTimeout(()=>{if(!loaded){err='Still loading. Check your connection, or open this page on claude.ai.';render()}},10000);
+  if(!window.claude?.use){clearTimeout(to);err='Open this page on claude.ai to load your learning log.';render();return}
+  claude.use('db').then(d=>{
+    if(!d){clearTimeout(to);err='Sign in on claude.ai to load your learning log.';render();return}
+    db=d;
+    db.collection('items').onSnapshot(snap=>{clearTimeout(to);items=snap.docs.map(x=>({...x.data(),id:x.id}));loaded=true;err='';
+      if(S.sess&&S.sess.cards.some(c=>!byId(c.id)))S.sess.cards=S.sess.cards.filter(c=>byId(c.id));
+      const a=document.activeElement;if(a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT')&&S.view==='logbook')renderHead();else render();
+      if(S.sess)nextPrep();},e=>{clearTimeout(to);err='Could not load: '+(e.message||e);render()});
+  });
+  claude.use('sample').then(s=>{sample=s||null;if(loaded)render()});
+  window.claude?.hot?.snapshot(()=>({S:JSON.parse(JSON.stringify(S)),done:doneToday}));
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
