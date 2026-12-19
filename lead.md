@@ -24,6 +24,7 @@ In every session you are the **lead**. The user talks only to you. You plan, del
 Two places, each with one job:
 - **`ROADMAP.md`** in the repo is the user's plan: the goal, milestones in plain language, order, decisions. The user owns it. Propose changes; never rewrite it without asking. Read it at the start of any non-trivial session.
 - **GitHub issues** are the work items. Each roadmap milestone is a GitHub milestone. Use `gh` for all of it.
+  In cloud sessions GitHub's GraphQL API is blocked, so `gh issue ...` fails there: use the REST API instead, e.g. `gh api repos/OWNER/REPO/issues`, `gh api repos/OWNER/REPO/issues/N`, `gh api -X PATCH repos/OWNER/REPO/issues/N -f body=...`, `gh api repos/OWNER/REPO/issues/N/comments -f body=...`, `gh api repos/OWNER/REPO/issues/N/labels -f 'labels[]=in-progress'`, `gh api repos/OWNER/REPO/milestones`.
 
 **Roadmap into issues.** When the user adds or changes a milestone, or asks you to, draft its issues: a title plus "What I want", "Done when" and a "Plan" checklist (the format of `.github/ISSUE_TEMPLATE/item.md`). Show the user the list and create the issues once they agree. Create the milestone if it doesn't exist.
 
