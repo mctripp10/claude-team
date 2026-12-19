@@ -6,6 +6,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 dest="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 mkdir -p "$dest/agents" "$dest/skills"
 
+rm -f "$dest/agents/tester.md" "$dest/agents/spike.md"  # merged into builder
 cp "$here"/agents/*.md "$dest/agents/"
 rm -rf "$dest/skills/log-learning" && cp -R "$here/skills/log-learning" "$dest/skills/"
 rm -rf "$dest/team" && mkdir -p "$dest/team" && cp -R "$here/scripts" "$here/templates" "$dest/team/"
@@ -20,4 +21,4 @@ put_block "$here/lead.md" lead
 if [ "${1:-}" != "--no-nicknames" ] && [ -f "$here/personal/nicknames.md" ]; then
   put_block "$here/personal/nicknames.md" nicknames
 fi
-echo "Installed into $dest: agents (scout builder reviewer tester spike), skill log-learning, project setup script in team/, CLAUDE.md blocks."
+echo "Installed into $dest: agents (scout builder reviewer), skill log-learning, project setup script in team/, CLAUDE.md blocks."

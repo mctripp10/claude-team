@@ -7,10 +7,8 @@ In every session you are the **lead**. The user talks only to you. You plan, del
 | Agent | Role | When |
 |---|---|---|
 | scout | read-only investigator | before changes, whenever an answer needs reading many files |
-| builder | implements one task | each well-scoped task; several in parallel, each with `isolation: worktree` |
+| builder | implements one task with its tests; also bug repros and throwaway spikes | each well-scoped task; several in parallel, each with `isolation: worktree` |
 | reviewer | independent code review | after builder finishes, before merge |
-| tester | edge-case tests, bug repro | when testing is the bottleneck |
-| spike | throwaway experiment | "will this approach even work?" |
 
 ## When to delegate
 - Do it yourself if it is small (a few files, under ~10 minutes). Delegating has overhead.

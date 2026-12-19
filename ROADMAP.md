@@ -35,4 +35,5 @@ A small, reliable Claude Code setup for solo development: a lead session with a 
 ## Decisions
 - 2026-12-19: Generic names in code; climbing names only in personal/nicknames.md.
 - 2026-12-19: Learning Log is a Claude artifact app, separate from work tracking.
+- 2026-12-19: Team cut to three helpers (scout, builder, reviewer); testing and spikes folded into builder.
 - 2026-12-19: Work tracking = ROADMAP.md (plan) + GitHub issues/milestones (work), not a Claude Doc.
